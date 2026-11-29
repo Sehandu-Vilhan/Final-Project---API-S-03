@@ -1,0 +1,26 @@
+ document.querySelector(".signup-signin a").addEventListener("click", function() {
+        document.getElementById("signupToggle").checked = false;
+    });
+
+
+
+
+
+
+
+
+
+    
+
+const signupLink = document.querySelector(".sign-up-link");
+const loginModal = document.getElementById("authModal");
+
+signupLink.addEventListener("click", function () {
+
+    const modal = bootstrap.Modal.getInstance(loginModal);
+
+    if (modal) {
+        modal.hide();
+    }
+
+});
