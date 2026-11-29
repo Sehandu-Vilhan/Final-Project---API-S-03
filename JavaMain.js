@@ -35,3 +35,10 @@ signupLink.addEventListener("click", function () {
 
 
 
+function registerBtn() {
+    
+   let x =  document.getElementById("Fname"); 
+    console.log("x  ");
+    
+    
+}
