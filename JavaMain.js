@@ -1,5 +1,5 @@
 console.log("1111111111");
-
+let users = [];
 
 document.querySelector(".signup-signin a").addEventListener("click", function() {
         document.getElementById("signupToggle").checked = false;
@@ -27,6 +27,7 @@ signupLink.addEventListener("click", function () {
     }
 
 });
+
 
 
 
