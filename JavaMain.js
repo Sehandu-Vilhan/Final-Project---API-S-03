@@ -45,12 +45,3 @@ function registerBtn() {
 
 
 
-for (const for (let rf = 0; rf < array.length; rf++) {
-    const element = array[rf];
-    element
-} of object) {
-    
-}
-g
-WebGLProgramg
-WebGLProgramg
