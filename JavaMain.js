@@ -43,5 +43,3 @@ function registerBtn() {
     
 }
 
-historyh
-historyh
