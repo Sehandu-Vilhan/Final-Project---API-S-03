@@ -43,8 +43,3 @@ function registerBtn() {
     
 }
 
-
-
-falserf
-registerBtnfr
-f
