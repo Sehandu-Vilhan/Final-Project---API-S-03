@@ -48,9 +48,4 @@ function registerBtn() {
 
 ff
 f
-RTCDTMFToneChangeEventg
-WebGLProgramg
-rf
-g
-thisgt
-We
+RTC
