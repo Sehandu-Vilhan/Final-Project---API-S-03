@@ -46,6 +46,3 @@ function registerBtn() {
 
 
 
-ff
-f
-RTC
