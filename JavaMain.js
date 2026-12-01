@@ -43,3 +43,15 @@ function registerBtn() {
     
 }
 
+
+
+
+ff
+f
+rf
+rf
+r
+for (let f = 0; f < array.length; f++) {
+    const element = array[f];
+    
+}
