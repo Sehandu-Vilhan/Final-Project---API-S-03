@@ -52,6 +52,4 @@ rf
 rf
 g
 thisgt
-WebGLRenderingContexttg
-thisgttg
-globalThisg
+We
