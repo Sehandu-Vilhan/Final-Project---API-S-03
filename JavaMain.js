@@ -50,3 +50,8 @@ ff
 f
 rf
 rf
+g
+thisgt
+WebGLRenderingContexttg
+thisgttg
+globalThisg
