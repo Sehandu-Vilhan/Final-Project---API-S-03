@@ -137,7 +137,7 @@ authForm.addEventListener("submit", function (event) {
 
 
         Swal.fire({
-            title: "Drag me!",
+            title: "Successfully Logged In!",
             text: "Welcome back, " + foundName + "!",
             icon: "success",
             draggable: true
