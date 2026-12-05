@@ -151,11 +151,8 @@ nav ul li a:hover,
    ========================================= */
 
 section {
-    background: url("bg.jpg") no-repeat;
-    background-size: cover;
-    height: calc(100vh - 80px);
+    display: none;
 }
-
 
 /* =========================================
    LOG IN CARD

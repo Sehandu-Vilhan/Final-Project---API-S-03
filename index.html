@@ -142,7 +142,34 @@
 
             </form>
         </div>
+
     </div>
+
+
+
+
+
+
+
+    <!-- USER PROFILE -->
+    <div id="userProfile" class="user-profile">
+
+        <div class="profile-avatar">U</div>
+
+        <div class="profile-info">
+            <h5 id="profileName">User Name</h5>
+            <p id="profileEmail">user@email.com</p>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
 
     <!-- BUS LOCATION SELECTION -->
     <div class="bus-location-selection">
@@ -204,64 +231,28 @@
     <!-- BUS SEARCH RESULTS -->
     <div id="busResults"></div>
 
-    <!-- USER PROFILE -->
-    <div id="userProfile" class="user-profile">
 
-        <div class="profile-avatar">U</div>
 
-        <div class="profile-info">
-            <h5 id="profileName">User Name</h5>
-            <p id="profileEmail">user@email.com</p>
-        </div>
+    
 
-    </div>
 
-    <!-- SCRIPTS -->
 
-    <!-- jQuery (required by Bootstrap Datepicker) -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-    <!-- Bootstrap 5 -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Bootstrap Datepicker -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
 
-    <!-- SweetAlert -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- Your JavaScript -->
-    <script src="JavaMain.js"></script>
 
-    <!-- DATE PICKER SETTINGS -->
-    <script>
-        $(document).ready(function () {
 
-            // Create the calendar
-            $("#travelDate").datepicker({
-                format: "yyyy-mm-dd",
-                autoclose: true,
-                todayHighlight: true,
-                startDate: new Date(),
-                orientation: "bottom"
-            });
+    
+   
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-            // Open calendar when the button is clicked
-            $("#datepicker1").on("click", function () {
-                $("#travelDate").datepicker("show");
-            });
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-            // Show selected date on the button
-            $("#travelDate").on("changeDate", function () {
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
 
-                const selectedDate = $(this).val();
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-                $("#datepicker1Value").text(selectedDate);
-
-            });
-
-        });
-    </script>
-
+<script src="JavaMain.js"></script>
 </body>
 </html>

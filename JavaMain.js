@@ -433,3 +433,48 @@ function createLocationDropdown(locations) {
     );
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// BOOTSTRAP DATE PICKER
+
+$(document).ready(function () {
+
+    $("#travelDate").datepicker({
+        format: "yyyy-mm-dd",
+        autoclose: true,
+        todayHighlight: true,
+        startDate: new Date(),
+        orientation: "bottom"
+    });
+
+    $("#datepicker1").on("click", function () {
+        $("#travelDate").datepicker("show");
+    });
+
+    $("#travelDate").on("changeDate", function () {
+
+        const selectedDate = $(this).val();
+
+        $("#datepicker1Value").text(selectedDate);
+
+    });
+
+});
