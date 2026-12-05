@@ -539,11 +539,7 @@ let data = responseText ? JSON.parse(responseText) : null;
 
 console.log("PARSED API DATA:", data);
 
-results.innerHTML = `
-    <h3>API Response Received</h3>
-    <pre>${JSON.stringify(data, null, 2)}</pre>
-`;
-return;
+
 
 
         console.log("Bus search response:", data);
