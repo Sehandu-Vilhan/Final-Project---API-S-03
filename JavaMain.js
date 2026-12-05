@@ -1,8 +1,40 @@
+
 console.log("1111111111");
 
 // basic arrays
 let users = [];
 const settings = ["WayGo Bus", "User", true]; // [App Name, Default Role, Notifications On]
+
+
+// API CONNECTION
+const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
+
+async function getBusLocations() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/GetBusLocations`);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        console.log("Locations loaded:", data);
+
+        return data;
+
+    } catch (error) {
+
+        console.log("API ERROR:", error);
+
+    }
+
+}
+
+getBusLocations();
+
 
 // close signup popup when clicking Sign in
 document.querySelector(".signup-signin a").addEventListener("click", function () {
@@ -32,7 +64,7 @@ const signupForm = document.getElementById("signupForm");
 
 
 
-signupForm.addEventListener("submit", function (event) {
+signupForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
 
@@ -60,31 +92,66 @@ signupForm.addEventListener("submit", function (event) {
 
 
     // save user in array: [firstName, lastName, email, password, role]
-    let newUser = [firstName, lastName, email, password, settings[1]];
-    users.push(newUser);
+    let newUser = {
+        userId: 0,
+        userName: email,
+        emailId: email,
+        fullName: firstName + " " + lastName,
+        role: settings[1],
+        createdDate: new Date().toISOString(),
+        password: password,
+        projectName: "BusBooking"
+    };
+
+
+
+    try {
+
+        const response = await fetch(`${API_URL}/AddNewUser`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newUser)
+        });
+
+        const data = await response.json();
+
+        console.log("Registration response:", data);
+
+        if (!response.ok || data.result === false) {
+            throw new Error(data.message || "Registration failed");
+        }
+
+
+
+        // clear the form and close popup
+        signupForm.reset();
+        document.getElementById("signupToggle").checked = false;
 
 
 
 
-    console.log("Users array:", users);
-    console.log("Settings array:", settings);
+        Swal.fire({
+            title: "Successfully Added!",
+            text: "You were added to " + settings[0] + "!",
+            icon: "success",
+            draggable: true
+        });
 
+    } catch (error) {
 
+        console.log("Registration error:", error);
 
+        Swal.fire({
+            title: "Registration Failed!",
+            text: error.message,
+            icon: "error",
+            draggable: true
+        });
 
-    // clear the form and close popup
-    signupForm.reset();
-    document.getElementById("signupToggle").checked = false;
+    }
 
-
-
-
-    Swal.fire({
-        title: "Successfully Added!",
-        text: "You were added to " + settings[0] + "!",
-        icon: "success",
-        draggable: true
-    });
 });
 
 
@@ -155,48 +222,3 @@ authForm.addEventListener("submit", function (event) {
 
     }
 });
-
-
-
-
-
-
-
-
-
-
-
-// API CONNECTION
-const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
-
-async function getBusLocations() {
-
-    try {
-
-        const response = await fetch(`${API_URL}/GetBusLocations`);
-
-        if (!response.ok) {
-            throw new Error("API request failed");
-        }
-
-        const data = await response.json();
-
-        console.log("Locations loaded:", data);
-
-        return data;
-
-    } catch (error) {
-
-        console.log("API ERROR:", error);
-
-    }
-
-}
-
-
-
-
-
-
-
-getBusLocations();
