@@ -219,15 +219,19 @@ authForm.addEventListener("submit", async function (event) {
         }
 
 
+// Save user details
+let loggedUser = data.data;
 
-        authForm.reset();
+if (loggedUser) {
+    showUserProfile(loggedUser);
+}
 
-        const modal = bootstrap.Modal.getInstance(loginModal);
-        if (modal) {
-            modal.hide();
-        }
+authForm.reset();
 
-
+const modal = bootstrap.Modal.getInstance(loginModal);
+if (modal) {
+    modal.hide();
+}
 
 
         Swal.fire({
@@ -324,3 +328,30 @@ authForm.addEventListener("submit", async function (event) {
 
 
 // aiiiiiiiiiiiiiiiiiiiii      
+
+
+
+
+
+
+
+
+
+// Show User Profile
+// Show User Profile
+function showUserProfile(user) {
+
+    sessionStorage.setItem("loggedUser", JSON.stringify(user));
+
+    document.getElementById("profileName").textContent =
+        user.fullName || user.userName;
+
+    document.getElementById("profileEmail").textContent =
+        user.emailId || user.userName;
+
+    document.querySelector(".profile-avatar").textContent =
+        (user.fullName || user.userName).charAt(0).toUpperCase();
+}
+
+
+console.log("Login response:", responseText);
