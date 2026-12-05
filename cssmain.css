@@ -1,439 +1,471 @@
-/* Google Fonts Link */
+/* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+
+/* =========================================
+   GENERAL
+   ========================================= */
+
 * {
-  padding: 0;
-  margin: 0;
-  text-decoration: none;
-  list-style: none;
-  box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+
 nav {
-  background: #0082e6;
-  height: 80px;
-  width: 100%;
+    background: #0082e6;
+    height: 80px;
+    width: 100%;
 }
 
 label.logo {
-  color: white;
-  font-size: 25px;
-  line-height: 80px;
-  padding: 0 100px;
-  font-weight: bold;
+    color: white;
+    font-size: 25px;
+    line-height: 80px;
+    padding: 0 100px;
+    font-weight: bold;
 }
 
 nav ul {
-  float: right;
-  margin-right: 20px;
+    float: right;
+    margin-right: 20px;
 }
 
 nav ul li {
-  display: inline-block;
-  line-height: 80px;
-  margin: 0 5px;
+    display: inline-block;
+    line-height: 80px;
+    margin: 0 5px;
 }
 
 nav ul li a,
 .nav-signup-btn {
-  display: inline-block;
-  line-height: normal;
-  vertical-align: middle;
-  color: white;
-  font-size: 17px;
-  padding: 7px 13px;
-  border-radius: 3px;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
+    display: inline-block;
+    line-height: normal;
+    vertical-align: middle;
+    color: white;
+    font-size: 17px;
+    padding: 7px 13px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 a.active,
 nav ul li a:hover,
 .nav-signup-btn:hover {
-  background: #1b9bff;
-  transition: .5s;
+    background: #1b9bff;
+    transition: .5s;
 }
 
 .checkbtn {
-  font-size: 22px;
-  color: white;
-  float: right;
-  line-height: 80px;
-  margin-right: 30px;
-  cursor: pointer;
-  display: none;
+    font-size: 22px;
+    color: white;
+    float: right;
+    line-height: 80px;
+    margin-right: 30px;
+    cursor: pointer;
+    display: none;
 }
 
 #check {
-  display: none;
+    display: none;
 }
+
+
+/* Navigation responsive */
 
 @media (max-width: 1050px) {
-  label.logo {
-    padding-left: 30px;
-  }
-  nav ul li a,
-  .nav-signup-btn {
-    font-size: 16px;
-  }
+
+    label.logo {
+        padding-left: 30px;
+    }
+
+    nav ul li a,
+    .nav-signup-btn {
+        font-size: 16px;
+    }
+
 }
 
-/* Responsive media query code for small screen */
 @media (max-width: 890px) {
-  .checkbtn {
-    display: block;
-  }
-  label.logo {
-    font-size: 22px;
-  }
-  ul {
-    position: fixed;
-    width: 100%;
-    height: 100vh;
-    background: #2c3e50;
-    top: 80px;
-    left: -100%;
-    text-align: center;
-    transition: all .5s;
-  }
-  nav ul li {
-    display: block;
-    margin: 50px 0;
-    line-height: 30px;
-  }
-  nav ul li a,
-  .nav-signup-btn {
-    font-size: 20px;
-  }
-  nav ul li a:hover,
-  .nav-signup-btn:hover,
-  a.active {
-    background: none;
-    color: #0082e6;
-  }
-  #check:checked~ul {
-    left: 0;
-  }
+
+    .checkbtn {
+        display: block;
+    }
+
+    label.logo {
+        font-size: 22px;
+    }
+
+    nav ul {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        background: #2c3e50;
+        top: 80px;
+        left: -100%;
+        text-align: center;
+        transition: all .5s;
+        z-index: 1000;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 50px 0;
+        line-height: 30px;
+    }
+
+    nav ul li a,
+    .nav-signup-btn {
+        font-size: 20px;
+    }
+
+    nav ul li a:hover,
+    .nav-signup-btn:hover,
+    a.active {
+        background: none;
+        color: #0082e6;
+    }
+
+    #check:checked ~ ul {
+        left: 0;
+    }
+
 }
 
-section {
-  background: url("bg.jpg") no-repeat;
-  background-size: cover;
-  height: calc(100vh - 80px);
-}
 
 /* =========================================
-   LOG IN CARD (From Uiverse.io by akshat-patel28)
+   BACKGROUND IMAGE
    ========================================= */
+
+section {
+    background: url("bg.jpg") no-repeat;
+    background-size: cover;
+    height: calc(100vh - 80px);
+}
+
+
+/* =========================================
+   LOG IN CARD
+   From Uiverse.io by akshat-patel28
+   ========================================= */
+
 .form-container {
-  width: 350px;
-  min-height: 520px;
-  background-color: #fff;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-  border-radius: 10px;
-  box-sizing: border-box;
-  padding: 20px 30px;
+    width: 350px;
+    min-height: 520px;
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    padding: 20px 30px;
 }
 
 .form-container .title {
-  text-align: center;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    text-align: center;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-  margin: 10px 0 10px 0;
-  font-size: 28px;
-  font-weight: 800;
-  color: #111;
+    margin: 10px 0 10px 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #111;
 }
 
 .sub-title {
-  margin: 0 0 15px 0;
-  font-size: 12px;
-  color: #555;
-  text-align: center;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    margin: 0 0 15px 0;
+    font-size: 12px;
+    color: #555;
+    text-align: center;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
 .form-container .form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 15px;
 }
 
 .form-container .input {
-  border-radius: 20px;
-  border: 1px solid #c0c0c0;
-  outline: 0 !important;
-  box-sizing: border-box;
-  padding: 12px 15px;
-  font-size: medium;
-  width: 100%;
+    border-radius: 20px;
+    border: 1px solid #c0c0c0;
+    outline: 0 !important;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    font-size: medium;
+    width: 100%;
 }
 
 .form-btn {
-  padding: 10px 15px;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    padding: 10px 15px;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-  border-radius: 20px;
-  border: 0 !important;
-  outline: 0 !important;
-  background: teal;
-  color: white;
-  cursor: pointer;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 20px;
+    border: 0 !important;
+    outline: 0 !important;
+    background: teal;
+    color: white;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 .form-btn:active {
-  box-shadow: none;
+    box-shadow: none;
 }
 
 .sign-up-label {
-  margin: 0;
-  font-size: 11px;
-  color: #747474;
-  text-align: center;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    margin: 0;
+    font-size: 11px;
+    color: #747474;
+    text-align: center;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
 .sign-up-link {
-  margin-left: 3px;
-  font-size: 11px;
-  text-decoration: underline;
-  text-decoration-color: teal;
-  color: teal;
-  cursor: pointer;
-  font-weight: 800;
+    margin-left: 3px;
+    font-size: 11px;
+    text-decoration: underline;
+    text-decoration-color: teal;
+    color: teal;
+    cursor: pointer;
+    font-weight: 800;
 }
 
 .buttons-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  margin-top: 18px;
-  gap: 12px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 18px;
+    gap: 12px;
 }
 
 .apple-login-button,
 .google-login-button {
-  border-radius: 20px;
-  box-sizing: border-box;
-  padding: 10px 15px;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
         rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-  font-size: 11px;
-  gap: 5px;
+    font-size: 11px;
+    gap: 5px;
 }
 
 .apple-login-button {
-  background-color: #000;
-  color: #fff;
-  border: 2px solid #000;
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #000;
 }
 
 .google-login-button {
-  background-color: #fff;
-  color: #111;
-  border: 2px solid #747474;
+    background-color: #fff;
+    color: #111;
+    border: 2px solid #747474;
 }
 
 .apple-icon,
 .google-icon {
-  font-size: 18px;
-  margin-bottom: 1px;
+    font-size: 18px;
+    margin-bottom: 1px;
 }
 
+
 /* =========================================
-   SIGN UP CARD (From Uiverse.io by ammarsaa)
+   SIGN UP CARD
+   From Uiverse.io by ammarsaa
    ========================================= */
+
 #signupToggle {
-  display: none;
+    display: none;
 }
 
 .signup-overlay {
-  display: none;
+    display: none;
 }
 
 #signupToggle:checked ~ .signup-overlay {
-  display: flex;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
 }
 
 .signup-card {
-  position: relative;
-  width: 100%;
-  max-width: 350px;
+    position: relative;
+    width: 100%;
+    max-width: 350px;
 }
 
 .close-btn {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  z-index: 10;
-  color: #fff;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 10;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .signup-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  padding: 20px;
-  border-radius: 20px;
-  position: relative;
-  background-color: #1a1a1a;
-  color: #fff;
-  border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
 }
 
 .signup-title {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -1px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding-left: 30px;
-  color: #00bfff;
-  margin-bottom: 2px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    color: #00bfff;
+    margin-bottom: 2px;
 }
 
 .signup-title::before,
 .signup-title::after {
-  position: absolute;
-  content: "";
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  left: 0px;
-  background-color: #00bfff;
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    left: 0px;
+    background-color: #00bfff;
 }
 
 .signup-title::after {
-  animation: signupPulse 1s linear infinite;
+    animation: signupPulse 1s linear infinite;
 }
 
 .signup-message,
 .signup-signin {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.7);
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .signup-signin {
-  text-align: center;
+    text-align: center;
 }
 
 .signup-signin a:hover {
-  text-decoration: underline royalblue;
+    text-decoration: underline royalblue;
 }
 
 .signup-signin a {
-  color: #00bfff;
+    color: #00bfff;
 }
 
 .signup-row {
-  display: flex;
-  width: 100%;
-  gap: 6px;
+    display: flex;
+    width: 100%;
+    gap: 6px;
 }
 
 .signup-box label {
-  position: relative;
-  width: 100%;
+    position: relative;
+    width: 100%;
 }
 
 .signup-box label .signup-field {
-  background-color: #333;
-  color: #fff;
-  width: 100%;
-  padding: 20px 8px 6px 10px;
-  outline: 0;
-  border: 1px solid rgba(105, 105, 105, 0.397);
-  border-radius: 10px;
-  font-size: medium;
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 20px 8px 6px 10px;
+    outline: 0;
+    border: 1px solid rgba(105, 105, 105, 0.397);
+    border-radius: 10px;
+    font-size: medium;
 }
 
 .signup-box label .signup-field + span {
-  color: rgba(255, 255, 255, 0.5);
-  position: absolute;
-  left: 10px;
-  top: 0px;
-  font-size: 0.9em;
-  cursor: text;
-  transition: 0.3s ease;
+    color: rgba(255, 255, 255, 0.5);
+    position: absolute;
+    left: 10px;
+    top: 0px;
+    font-size: 0.9em;
+    cursor: text;
+    transition: 0.3s ease;
 }
 
 .signup-box label .signup-field:placeholder-shown + span {
-  top: 12.5px;
-  font-size: 0.9em;
+    top: 12.5px;
+    font-size: 0.9em;
 }
 
 .signup-box label .signup-field:focus + span,
 .signup-box label .signup-field:valid + span {
-  color: #00bfff;
-  top: 0px;
-  font-size: 0.7em;
-  font-weight: 600;
+    color: #00bfff;
+    top: 0px;
+    font-size: 0.7em;
+    font-weight: 600;
 }
 
 .signup-btn {
-  border: none;
-  outline: none;
-  padding: 10px;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 16px;
-  transition: .3s ease;
-  background-color: #00bfff;
-  cursor: pointer;
+    border: none;
+    outline: none;
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    transition: .3s ease;
+    background-color: #00bfff;
+    cursor: pointer;
 }
 
 .signup-btn:hover {
-  background-color: #00bfff96;
+    background-color: #00bfff96;
 }
 
 @keyframes signupPulse {
-  from {
-    transform: scale(0.9);
-    opacity: 1;
-  }
+    from {
+        transform: scale(0.9);
+        opacity: 1;
+    }
 
-  to {
-    transform: scale(1.8);
-    opacity: 0;
-  }
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
 }
 
 
+/* =========================================
+   USER PROFILE
+   ========================================= */
 
-
-
-
-
-
-      /* User Profile */
 .user-profile {
     display: flex;
     align-items: center;
@@ -441,7 +473,7 @@ section {
     padding: 10px 16px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     width: fit-content;
     margin: 10px 0;
 }
@@ -472,24 +504,9 @@ section {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* BUS LOCATION SELECTION */
+/* =========================================
+   BUS LOCATION SELECTION
+   ========================================= */
 
 .bus-location-selection {
     display: flex;
@@ -590,4 +607,207 @@ section {
 
 .location-select .options input:checked + label {
     display: none;
+}
+
+
+/* =========================================
+   SEARCH CONTROLS
+   ========================================= */
+
+.search-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding: 20px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+/* Date button */
+
+.date-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    min-width: 200px;
+    border: none;
+    border-radius: 5px;
+    background: #2a2f3b;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.date-button:hover {
+    background: #323d50;
+}
+
+.date-button i {
+    font-size: 17px;
+    color: #00bfff;
+}
+
+/* Hidden datepicker input.
+   The calendar opens through the date button. */
+
+.date-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   BOOTSTRAP DATEPICKER CALENDAR
+   ========================================= */
+
+.datepicker {
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    font-family: "Montserrat", sans-serif;
+}
+
+.datepicker table {
+    margin: 0;
+}
+
+.datepicker table tr td,
+.datepicker table tr th {
+    border-radius: 5px;
+    padding: 7px;
+}
+
+.datepicker table tr td.active,
+.datepicker table tr td.active:hover {
+    background: #0082e6 !important;
+    color: white !important;
+    background-image: none !important;
+}
+
+.datepicker table tr td.today {
+    background: #d9efff;
+    color: #0082e6;
+    background-image: none;
+}
+
+.datepicker table tr td.day:hover {
+    background: #e6f4ff;
+}
+
+.datepicker .datepicker-switch,
+.datepicker .prev,
+.datepicker .next {
+    cursor: pointer;
+}
+
+.datepicker .datepicker-switch:hover,
+.datepicker .prev:hover,
+.datepicker .next:hover {
+    background: #e6f4ff;
+}
+
+
+/* =========================================
+   SEARCH BUSES BUTTON
+   Uiverse.io by satyamchaudharydev
+   ========================================= */
+
+.search-controls .button {
+    margin: 0;
+    height: auto;
+    background: transparent;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+
+    --border-right: 6px;
+    --text-stroke-color: rgba(255, 255, 255, 0.6);
+    --animation-color: #37FF8B;
+    --fs-size: 2em;
+
+    letter-spacing: 3px;
+    text-decoration: none;
+    font-size: var(--fs-size);
+    font-family: Arial, sans-serif;
+    position: relative;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-stroke-color);
+}
+
+/* Original text */
+
+.search-controls .actual-text {
+    display: inline-block;
+}
+
+/* Animated text */
+
+.search-controls .hover-text {
+    position: absolute;
+    box-sizing: border-box;
+    color: var(--animation-color);
+    width: 0%;
+    inset: 0;
+    border-right: var(--border-right) solid var(--animation-color);
+    overflow: hidden;
+    transition: 0.5s;
+    -webkit-text-stroke: 1px var(--animation-color);
+    white-space: nowrap;
+}
+
+/* Hover animation */
+
+.search-controls .button:hover .hover-text {
+    width: 100%;
+    filter: drop-shadow(0 0 23px var(--animation-color));
+}
+
+
+/* =========================================
+   BUS RESULTS
+   ========================================= */
+
+#busResults {
+    width: 100%;
+}
+
+
+/* =========================================
+   SMALL SCREEN ADJUSTMENTS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .bus-location-selection {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .location-select {
+        width: 250px;
+    }
+
+    .search-controls {
+        gap: 25px;
+    }
+
+    .search-controls .button {
+        font-size: 1.5em;
+    }
+
+    .date-button {
+        min-width: 200px;
+    }
+
 }
