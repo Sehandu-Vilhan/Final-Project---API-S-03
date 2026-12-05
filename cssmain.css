@@ -470,3 +470,124 @@ section {
     font-size: 12px;
     color: #777;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* BUS LOCATION SELECTION */
+
+.bus-location-selection {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 30px;
+}
+
+.location-box h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.location-select {
+    width: 250px;
+    cursor: pointer;
+    position: relative;
+    color: white;
+    z-index: 10;
+}
+
+/* Selected location */
+
+.location-select .selected {
+    background-color: #2a2f3b;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Arrow */
+
+.location-select .arrow {
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(45deg);
+    transition: 300ms;
+    margin-right: 5px;
+}
+
+/* Options list */
+
+.location-select .options {
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #2a2f3b;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: 300ms;
+}
+
+/* Open dropdown */
+
+.location-select:hover .options,
+.location-select:focus-within .options {
+    opacity: 1;
+    visibility: visible;
+}
+
+.location-select:hover .arrow,
+.location-select:focus-within .arrow {
+    transform: rotate(225deg);
+}
+
+/* Individual options */
+
+.location-select .option {
+    display: block;
+    border-radius: 5px;
+    padding: 10px;
+    transition: 200ms;
+    background-color: #2a2f3b;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.location-select .option:hover {
+    background-color: #323741;
+}
+
+.location-select .options input {
+    display: none;
+}
+
+.location-select .options input:checked + label {
+    display: none;
+}

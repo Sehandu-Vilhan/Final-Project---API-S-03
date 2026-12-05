@@ -22,6 +22,7 @@ async function getBusLocations() {
         const data = await response.json();
 
         console.log("Locations loaded:", data);
+        createLocationDropdown(data);
 
         return data;
 
@@ -355,3 +356,80 @@ function showUserProfile(user) {
 
 
 console.log("Login response:", responseText);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Create location dropdowns
+function createLocationDropdown(locations) {
+
+    function fillDropdown(containerId, radioName, placeholder) {
+
+        const container = document.getElementById(containerId);
+
+        const selectedText = container.querySelector(".selected span");
+        const options = container.querySelector(".options");
+
+        selectedText.textContent = placeholder;
+        options.innerHTML = "";
+
+        locations.forEach(function(location, index) {
+
+            const inputId = radioName + "-" + index;
+
+            const option = document.createElement("div");
+
+            option.innerHTML = `
+                <input
+                    type="radio"
+                    id="${inputId}"
+                    name="${radioName}"
+                    value="${location.locationId}"
+                >
+
+                <label class="option" for="${inputId}">
+                    ${location.locationName}
+                </label>
+            `;
+
+            options.appendChild(option);
+
+            const radio = option.querySelector("input");
+
+            radio.addEventListener("change", function() {
+                selectedText.textContent = location.locationName;
+            });
+
+        });
+    }
+
+    fillDropdown(
+        "fromLocations",
+        "fromLocation",
+        "Select starting location"
+    );
+
+    fillDropdown(
+        "toLocations",
+        "toLocation",
+        "Select destination"
+    );
+}
+
