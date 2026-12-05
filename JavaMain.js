@@ -12,9 +12,6 @@ document.querySelector(".signup-signin a").addEventListener("click", function() 
 
 
 
-
-
-
 const signupLink = document.querySelector(".sign-up-link");
 const loginModal = document.getElementById("authModal");
 
@@ -33,8 +30,6 @@ signupLink.addEventListener("click", function () {
 
 
 
-
-
 function registerBtn() {
     
    let x =  document.getElementById("Fname"); 
@@ -44,5 +39,13 @@ function registerBtn() {
 }
 
 
+
+
+
+
+
+
+
+// sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   regiter forrrrrrrrrrm              
 
 
