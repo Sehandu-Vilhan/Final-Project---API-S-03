@@ -80,7 +80,7 @@ signupForm.addEventListener("submit", function (event) {
 
 
     Swal.fire({
-        title: "Drag me!",
+        title: "Successfully Added!",
         text: "You were added to " + settings[0] + "!",
         icon: "success",
         draggable: true
@@ -152,6 +152,6 @@ authForm.addEventListener("submit", function (event) {
             draggable: true
         });
 
-        
+
     }
 });
