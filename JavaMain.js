@@ -252,3 +252,75 @@ authForm.addEventListener("submit", async function (event) {
 
     }
 });
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+// dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd  delete all accunt   un commnet   gent with ai
+
+
+
+
+
+//  const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
+
+// async function deleteTestAccounts() {
+
+//     const testUserIds = [
+//         15748,
+//         15749,
+//         15750,
+//         15751,
+//         15752,
+//         15753,
+//         15754
+//     ];
+
+//     for (let userId of testUserIds) {
+
+//         try {
+
+//             const response = await fetch(
+//                 `${API_URL}/DeleteUserByUserId?userId=${userId}`,
+//                 {
+//                     method: "DELETE"
+//                 }
+//             );
+
+//             console.log(
+//                 "User ID:",
+//                 userId,
+//                 "Status:",
+//                 response.status
+//             );
+
+//         } catch (error) {
+
+//             console.log("Delete error:", error);
+
+//         }
+//     }
+
+//     console.log("Deletion requests completed.");
+// }
+
+// // RUN DELETION
+// deleteTestAccounts();
+
+
+
+
+// aiiiiiiiiiiiiiiiiiiiii      
