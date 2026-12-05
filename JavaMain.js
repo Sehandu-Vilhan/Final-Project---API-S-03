@@ -537,11 +537,63 @@ function scheduleMatches(schedule, fromId, toId, travelDate) {
 // SEARCH AVAILABLE BUSES
 // =========================================
 
+// TEMPORARY SAMPLE BUS DATA
+
+const sampleBuses = [
+
+    {
+        from: "Colombo Fort",
+        to: "Kandy",
+        busName: "Express Travel",
+        busVehicleNo: "NB-1234",
+        departureTime: "08:00 AM",
+        arrivalTime: "11:30 AM",
+        price: 1500,
+        totalSeats: 40
+    },
+
+    {
+        from: "Colombo Fort",
+        to: "Kandy",
+        busName: "City Express",
+        busVehicleNo: "NC-5678",
+        departureTime: "10:00 AM",
+        arrivalTime: "01:30 PM",
+        price: 1800,
+        totalSeats: 35
+    },
+
+    {
+        from: "Colombo Fort",
+        to: "Galle",
+        busName: "Southern Express",
+        busVehicleNo: "NA-4567",
+        departureTime: "09:00 AM",
+        arrivalTime: "11:30 AM",
+        price: 1200,
+        totalSeats: 45
+    },
+
+    {
+        from: "Makumbura",
+        to: "Matara",
+        busName: "Highway Express",
+        busVehicleNo: "NB-7890",
+        departureTime: "07:30 AM",
+        arrivalTime: "10:00 AM",
+        price: 1600,
+        totalSeats: 40
+    }
+
+];
+
+
+// SEARCH BUTTON
+
 const searchButton = document.getElementById("searchBusesBtn");
 
-searchButton.addEventListener("click", async function () {
+searchButton.addEventListener("click", function () {
 
-    // Get selected locations
     const fromLocation = document.querySelector(
         'input[name="fromLocation"]:checked'
     );
@@ -550,13 +602,13 @@ searchButton.addEventListener("click", async function () {
         'input[name="toLocation"]:checked'
     );
 
-    // Get selected date
     const travelDate = document.getElementById("travelDate").value;
 
     const results = document.getElementById("busResults");
 
 
-    // Check selections
+    // CHECK INPUTS
+
     if (!fromLocation || !toLocation || !travelDate) {
 
         Swal.fire({
@@ -570,7 +622,6 @@ searchButton.addEventListener("click", async function () {
     }
 
 
-    // Prevent same starting and destination location
     if (fromLocation.value === toLocation.value) {
 
         Swal.fire({
@@ -584,139 +635,75 @@ searchButton.addEventListener("click", async function () {
     }
 
 
-    // Show loading message
-    results.innerHTML = "<p>Searching for available buses...</p>";
+    // GET LOCATION NAMES
 
-    searchButton.disabled = true;
+    const fromName = fromLocation.nextElementSibling.textContent.trim();
 
-
-    try {
-
-        // Build API URL
-        const searchURL =
-            `${API_URL}/searchBus` +
-            `?fromLocation=${encodeURIComponent(fromLocation.value)}` +
-            `&toLocation=${encodeURIComponent(toLocation.value)}` +
-            `&travelDate=${encodeURIComponent(travelDate)}`;
+    const toName = toLocation.nextElementSibling.textContent.trim();
 
 
-        console.log("Bus search URL:", searchURL);
+    // FIND MATCHING BUSES
+
+    const buses = sampleBuses.filter(function (bus) {
+
+        return bus.from === fromName && bus.to === toName;
+
+    });
 
 
-        // Send request
-        const response = await fetch(searchURL);
+    // NO BUSES
 
-        const responseText = await response.text();
+    if (buses.length === 0) {
 
-        if (!response.ok) {
-            throw new Error(responseText || "Bus search failed: " + response.status);
-        }
+        results.innerHTML = `
+            <h3>No buses found</h3>
+            <p>Try another route.</p>
+        `;
 
-
-        // Convert response into JavaScript data
-        console.log("HTTP STATUS:", response.status);
-        console.log("RAW API RESPONSE:", responseText);
-
-        let data = responseText ? JSON.parse(responseText) : null;
-
-        console.log("PARSED API DATA:", data);
-
-
-        // Handle different API response formats
-        let buses = getArrayFromResponse(data);
-
-
-        // If searchBus found nothing, check the real schedules list instead
-        if (buses.length === 0) {
-
-            console.log("searchBus was empty, checking GetAvailableRoutes schedules...");
-
-            buses = allSchedules.filter(function (schedule) {
-
-                return scheduleMatches(
-                    schedule,
-                    fromLocation.value,
-                    toLocation.value,
-                    travelDate
-                );
-
-            });
-
-        }
-
-
-        // No buses found
-        if (buses.length === 0) {
-
-            results.innerHTML = `
-                <h3>No buses found</h3>
-                <p>Try another date or different locations.</p>
-            `;
-
-            return;
-
-        }
-
-
-        // Display available buses
-        results.innerHTML = "<h2>Available Buses</h2>";
-
-        buses.forEach(function (bus) {
-
-            const card = document.createElement("div");
-
-            card.className = "bus-card";
-
-
-            // Create bus information
-            const busName = document.createElement("h3");
-            busName.textContent = bus.busName || "Bus";
-
-            const vehicle = document.createElement("p");
-            vehicle.textContent = "Vehicle: " + (bus.busVehicleNo || bus.vehicleNo || "Not available");
-
-            const departure = document.createElement("p");
-            departure.textContent = "Departure: " + (bus.departureTime || "Not available");
-
-            const arrival = document.createElement("p");
-            arrival.textContent = "Arrival: " + (bus.arrivalTime || "Not available");
-
-            const price = document.createElement("p");
-            price.textContent = "Price: " + (bus.price ?? "Not available");
-
-            const seats = document.createElement("p");
-            seats.textContent = "Total Seats: " + (bus.totalSeats ?? "Not available");
-
-
-            // Add information to card
-            card.appendChild(busName);
-            card.appendChild(vehicle);
-            card.appendChild(departure);
-            card.appendChild(arrival);
-            card.appendChild(price);
-            card.appendChild(seats);
-
-            results.appendChild(card);
-
-        });
-
-
-    } catch (error) {
-
-        console.error("Bus search error:", error);
-
-        results.innerHTML = "<p>Could not load buses. Please try again.</p>";
-
-        Swal.fire({
-            title: "Search Failed",
-            text: error.message,
-            icon: "error"
-        });
-
-    } finally {
-
-        searchButton.disabled = false;
+        return;
 
     }
+
+
+    // DISPLAY BUSES
+
+    results.innerHTML = "<h2>Available Buses</h2>";
+
+    buses.forEach(function (bus) {
+
+        const card = document.createElement("div");
+
+        card.className = "bus-card";
+
+
+        const busName = document.createElement("h3");
+        busName.textContent = bus.busName;
+
+        const vehicle = document.createElement("p");
+        vehicle.textContent = "Vehicle: " + bus.busVehicleNo;
+
+        const departure = document.createElement("p");
+        departure.textContent = "Departure: " + bus.departureTime;
+
+        const arrival = document.createElement("p");
+        arrival.textContent = "Arrival: " + bus.arrivalTime;
+
+        const price = document.createElement("p");
+        price.textContent = "Price: Rs. " + bus.price;
+
+        const seats = document.createElement("p");
+        seats.textContent = "Total Seats: " + bus.totalSeats;
+
+
+        card.appendChild(busName);
+        card.appendChild(vehicle);
+        card.appendChild(departure);
+        card.appendChild(arrival);
+        card.appendChild(price);
+        card.appendChild(seats);
+
+        results.appendChild(card);
+
+    });
 
 });
