@@ -20,17 +20,31 @@ signupLink.addEventListener("click", function () {
     }
 });
 
-// REGISTER FORM SUBMIT
+
+
+
+
+
+
+//   rrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrr                           rrrrrrrrrrrrrrrrrrrr   registar     
+
 const signupForm = document.getElementById("signupForm");
+
+
 
 signupForm.addEventListener("submit", function (event) {
     event.preventDefault();
+
+
 
     let firstName = document.getElementById("Fname").value;
     let lastName = document.getElementById("Lname").value;
     let email = document.getElementById("Email").value;
     let password = document.getElementById("Password").value;
     let confirmPassword = document.getElementById("Cpassword").value;
+
+
+
 
     // check if passwords match
     if (password !== confirmPassword) {
@@ -42,16 +56,28 @@ signupForm.addEventListener("submit", function (event) {
         return;
     }
 
+
+
+
     // save user in array: [firstName, lastName, email, password, role]
     let newUser = [firstName, lastName, email, password, settings[1]];
     users.push(newUser);
 
+
+
+
     console.log("Users array:", users);
     console.log("Settings array:", settings);
+
+
+
 
     // clear the form and close popup
     signupForm.reset();
     document.getElementById("signupToggle").checked = false;
+
+
+
 
     Swal.fire({
         title: "Drag me!",
@@ -61,17 +87,33 @@ signupForm.addEventListener("submit", function (event) {
     });
 });
 
-// SIGN IN FORM SUBMIT
+
+
+
+
+
+
+
+// sssssssssssssssssssssssssssssss          ssssssssssssssss                  ssign in       
+
+
+
 const authForm = document.getElementById("authForm");
 
 authForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
+
+
     let loginEmail = document.getElementById("authUser").value;
     let loginPass = document.getElementById("authPass").value;
 
+
+
     let found = false;
     let foundName = "";
+
+
 
     // check if user exists
     for (let i = 0; i < users.length; i++) {
@@ -81,6 +123,8 @@ authForm.addEventListener("submit", function (event) {
         }
     }
 
+
+
     if (found) {
         authForm.reset();
 
@@ -89,17 +133,25 @@ authForm.addEventListener("submit", function (event) {
             modal.hide();
         }
 
+
+
+
         Swal.fire({
             title: "Drag me!",
             text: "Welcome back, " + foundName + "!",
             icon: "success",
             draggable: true
         });
+
+
     } else {
+
         Swal.fire({
             title: "Wrong email or password!",
             icon: "error",
             draggable: true
         });
+
+        
     }
 });
