@@ -1,4 +1,3 @@
-
 console.log("1111111111");
 
 // BASIC ARRAYS
@@ -8,6 +7,69 @@ const settings = ["WayGo Bus", "User", true];
 
 // API CONNECTION
 const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
+
+// Stores the real bus schedules from the API
+let allSchedules = [];
+
+
+// =========================================
+// GET ARRAY FROM API RESPONSE
+// (the API can send the list in different formats)
+// =========================================
+
+function getArrayFromResponse(data) {
+
+    if (Array.isArray(data)) {
+        return data;
+    }
+
+    if (data && Array.isArray(data.data)) {
+        return data.data;
+    }
+
+    if (data && Array.isArray(data.result)) {
+        return data.result;
+    }
+
+    if (data && data.data && Array.isArray(data.data.result)) {
+        return data.data.result;
+    }
+
+    return [];
+
+}
+
+
+// =========================================
+// GET AVAILABLE BUS SCHEDULES
+// =========================================
+
+async function getAvailableRoutes() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/GetAvailableRoutes`);
+
+        if (!response.ok) {
+            throw new Error("Schedules request failed: " + response.status);
+        }
+
+        const data = await response.json();
+
+        allSchedules = getArrayFromResponse(data);
+
+        console.log("Schedules loaded:", allSchedules);
+
+        // Check the real field names of one schedule
+        console.log("First schedule:", allSchedules[0]);
+
+    } catch (error) {
+
+        console.log("SCHEDULES ERROR:", error);
+
+    }
+
+}
 
 
 // =========================================
@@ -28,7 +90,32 @@ async function getBusLocations() {
 
         console.log("Locations loaded:", data);
 
-        createLocationDropdown(data);
+        // Load schedules first so we know which location IDs really have buses
+        await getAvailableRoutes();
+
+        // Collect the location IDs used by the real schedules
+        const usedIds = [];
+
+        allSchedules.forEach(function (schedule) {
+
+            usedIds.push(String(schedule.fromLocation));
+            usedIds.push(String(schedule.toLocation));
+
+        });
+
+        // Keep only the locations that have schedules
+        let usableLocations = data.filter(function (location) {
+
+            return usedIds.includes(String(location.locationId));
+
+        });
+
+        // If schedules could not be matched, show all locations
+        if (usableLocations.length === 0) {
+            usableLocations = data;
+        }
+
+        createLocationDropdown(usableLocations);
 
         return data;
 
@@ -426,29 +513,24 @@ $(document).ready(function () {
 });
 
 
+// =========================================
+// CHECK IF A SCHEDULE MATCHES THE SEARCH
+// =========================================
 
+function scheduleMatches(schedule, fromId, toId, travelDate) {
 
+    // Take only the date part (yyyy-mm-dd) of the schedule date
+    const scheduleDate = String(
+        schedule.scheduleDate || schedule.departureTime || ""
+    ).substring(0, 10);
 
+    return (
+        String(schedule.fromLocation) === String(fromId) &&
+        String(schedule.toLocation) === String(toId) &&
+        scheduleDate === travelDate
+    );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 
 // =========================================
@@ -533,32 +615,33 @@ searchButton.addEventListener("click", async function () {
 
         // Convert response into JavaScript data
         console.log("HTTP STATUS:", response.status);
-console.log("RAW API RESPONSE:", responseText);
+        console.log("RAW API RESPONSE:", responseText);
 
-let data = responseText ? JSON.parse(responseText) : null;
+        let data = responseText ? JSON.parse(responseText) : null;
 
-console.log("PARSED API DATA:", data);
-
-
-
-
-        console.log("Bus search response:", data);
+        console.log("PARSED API DATA:", data);
 
 
         // Handle different API response formats
-        let buses = [];
+        let buses = getArrayFromResponse(data);
 
-        if (Array.isArray(data)) {
-            buses = data;
-        }
-        else if (Array.isArray(data.data)) {
-            buses = data.data;
-        }
-        else if (Array.isArray(data.result)) {
-            buses = data.result;
-        }
-        else if (data.data && Array.isArray(data.data.result)) {
-            buses = data.data.result;
+
+        // If searchBus found nothing, check the real schedules list instead
+        if (buses.length === 0) {
+
+            console.log("searchBus was empty, checking GetAvailableRoutes schedules...");
+
+            buses = allSchedules.filter(function (schedule) {
+
+                return scheduleMatches(
+                    schedule,
+                    fromLocation.value,
+                    toLocation.value,
+                    travelDate
+                );
+
+            });
+
         }
 
 
@@ -590,7 +673,7 @@ console.log("PARSED API DATA:", data);
             busName.textContent = bus.busName || "Bus";
 
             const vehicle = document.createElement("p");
-            vehicle.textContent = "Vehicle: " + (bus.busVehicleNo || "Not available");
+            vehicle.textContent = "Vehicle: " + (bus.busVehicleNo || bus.vehicleNo || "Not available");
 
             const departure = document.createElement("p");
             departure.textContent = "Departure: " + (bus.departureTime || "Not available");
