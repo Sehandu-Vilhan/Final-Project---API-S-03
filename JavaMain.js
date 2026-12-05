@@ -222,3 +222,6 @@ authForm.addEventListener("submit", function (event) {
 
     }
 });
+
+
+// localStorage.clear();
