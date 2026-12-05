@@ -159,10 +159,44 @@ authForm.addEventListener("submit", function (event) {
 
 
 
-apo stuff 
 
 
 
+
+
+
+
+// API CONNECTION
 const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
 
+async function getBusLocations() {
 
+    try {
+
+        const response = await fetch(`${API_URL}/GetBusLocations`);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        console.log("Locations loaded:", data);
+
+        return data;
+
+    } catch (error) {
+
+        console.log("API ERROR:", error);
+
+    }
+
+}
+
+
+
+
+
+
+
+getBusLocations();
