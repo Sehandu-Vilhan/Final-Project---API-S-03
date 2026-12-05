@@ -1,15 +1,15 @@
 console.log("1111111111");
 
-// Basic arrays using let and const
+// basic arrays
 let users = [];
 const settings = ["WayGo Bus", "User", true]; // [App Name, Default Role, Notifications On]
 
-// Close signup popup when clicking Sign in
+// close signup popup when clicking Sign in
 document.querySelector(".signup-signin a").addEventListener("click", function () {
     document.getElementById("signupToggle").checked = false;
 });
 
-// Close login modal when clicking Sign up
+// close login modal when clicking Sign up
 const signupLink = document.querySelector(".sign-up-link");
 const loginModal = document.getElementById("authModal");
 
@@ -32,6 +32,7 @@ signupForm.addEventListener("submit", function (event) {
     let password = document.getElementById("Password").value;
     let confirmPassword = document.getElementById("Cpassword").value;
 
+    // check if passwords match
     if (password !== confirmPassword) {
         Swal.fire({
             title: "Passwords do not match!",
@@ -41,13 +42,14 @@ signupForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Save user in array: [firstName, lastName, email, password, role]
+    // save user in array: [firstName, lastName, email, password, role]
     let newUser = [firstName, lastName, email, password, settings[1]];
     users.push(newUser);
 
     console.log("Users array:", users);
     console.log("Settings array:", settings);
 
+    // clear the form and close popup
     signupForm.reset();
     document.getElementById("signupToggle").checked = false;
 
@@ -71,6 +73,7 @@ authForm.addEventListener("submit", function (event) {
     let found = false;
     let foundName = "";
 
+    // check if user exists
     for (let i = 0; i < users.length; i++) {
         if (users[i][2] === loginEmail && users[i][3] === loginPass) {
             found = true;
