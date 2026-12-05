@@ -514,7 +514,7 @@ section {
 }
 
 .location-box h3 {
-    color: white;
+    color: #020645;
     margin-bottom: 12px;
 }
 
@@ -817,4 +817,54 @@ section {
 
 .datepicker-dropdown {
     z-index: 99999 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* BUS SEARCH RESULTS */
+
+#busResults {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#busResults h2 {
+    color: #020645;
+    margin-bottom: 20px;
+}
+
+.bus-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.bus-card h3 {
+    color: #0082e6;
+    margin-bottom: 12px;
+}
+
+.bus-card p {
+    color: #333;
+    margin: 7px 0;
 }

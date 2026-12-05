@@ -395,7 +395,7 @@ $(document).ready(function () {
 
         todayHighlight: true,
 
-        startDate: new Date(),
+      startDate: new Date(2026, 9, 25),
 
         orientation: "bottom",
 
@@ -422,5 +422,222 @@ $(document).ready(function () {
         console.log("Selected travel date:", selectedDate);
 
     });
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================
+// SEARCH AVAILABLE BUSES
+// =========================================
+
+const searchButton = document.getElementById("searchBusesBtn");
+
+searchButton.addEventListener("click", async function () {
+
+    // Get selected locations
+    const fromLocation = document.querySelector(
+        'input[name="fromLocation"]:checked'
+    );
+
+    const toLocation = document.querySelector(
+        'input[name="toLocation"]:checked'
+    );
+
+    // Get selected date
+    const travelDate = document.getElementById("travelDate").value;
+
+    const results = document.getElementById("busResults");
+
+
+    // Check selections
+    if (!fromLocation || !toLocation || !travelDate) {
+
+        Swal.fire({
+            title: "Missing Information",
+            text: "Please select From, To and Travel Date.",
+            icon: "warning"
+        });
+
+        return;
+
+    }
+
+
+    // Prevent same starting and destination location
+    if (fromLocation.value === toLocation.value) {
+
+        Swal.fire({
+            title: "Invalid Locations",
+            text: "Starting location and destination cannot be the same.",
+            icon: "warning"
+        });
+
+        return;
+
+    }
+
+
+    // Show loading message
+    results.innerHTML = "<p>Searching for available buses...</p>";
+
+    searchButton.disabled = true;
+
+
+    try {
+
+        // Build API URL
+        const searchURL =
+            `${API_URL}/searchBus` +
+            `?fromLocation=${encodeURIComponent(fromLocation.value)}` +
+            `&toLocation=${encodeURIComponent(toLocation.value)}` +
+            `&travelDate=${encodeURIComponent(travelDate)}`;
+
+
+        console.log("Bus search URL:", searchURL);
+
+
+        // Send request
+        const response = await fetch(searchURL);
+
+        const responseText = await response.text();
+
+        if (!response.ok) {
+            throw new Error(responseText || "Bus search failed: " + response.status);
+        }
+
+
+        // Convert response into JavaScript data
+        console.log("HTTP STATUS:", response.status);
+console.log("RAW API RESPONSE:", responseText);
+
+let data = responseText ? JSON.parse(responseText) : null;
+
+console.log("PARSED API DATA:", data);
+
+results.innerHTML = `
+    <h3>API Response Received</h3>
+    <pre>${JSON.stringify(data, null, 2)}</pre>
+`;
+return;
+
+
+        console.log("Bus search response:", data);
+
+
+        // Handle different API response formats
+        let buses = [];
+
+        if (Array.isArray(data)) {
+            buses = data;
+        }
+        else if (Array.isArray(data.data)) {
+            buses = data.data;
+        }
+        else if (Array.isArray(data.result)) {
+            buses = data.result;
+        }
+        else if (data.data && Array.isArray(data.data.result)) {
+            buses = data.data.result;
+        }
+
+
+        // No buses found
+        if (buses.length === 0) {
+
+            results.innerHTML = `
+                <h3>No buses found</h3>
+                <p>Try another date or different locations.</p>
+            `;
+
+            return;
+
+        }
+
+
+        // Display available buses
+        results.innerHTML = "<h2>Available Buses</h2>";
+
+        buses.forEach(function (bus) {
+
+            const card = document.createElement("div");
+
+            card.className = "bus-card";
+
+
+            // Create bus information
+            const busName = document.createElement("h3");
+            busName.textContent = bus.busName || "Bus";
+
+            const vehicle = document.createElement("p");
+            vehicle.textContent = "Vehicle: " + (bus.busVehicleNo || "Not available");
+
+            const departure = document.createElement("p");
+            departure.textContent = "Departure: " + (bus.departureTime || "Not available");
+
+            const arrival = document.createElement("p");
+            arrival.textContent = "Arrival: " + (bus.arrivalTime || "Not available");
+
+            const price = document.createElement("p");
+            price.textContent = "Price: " + (bus.price ?? "Not available");
+
+            const seats = document.createElement("p");
+            seats.textContent = "Total Seats: " + (bus.totalSeats ?? "Not available");
+
+
+            // Add information to card
+            card.appendChild(busName);
+            card.appendChild(vehicle);
+            card.appendChild(departure);
+            card.appendChild(arrival);
+            card.appendChild(price);
+            card.appendChild(seats);
+
+            results.appendChild(card);
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Bus search error:", error);
+
+        results.innerHTML = "<p>Could not load buses. Please try again.</p>";
+
+        Swal.fire({
+            title: "Search Failed",
+            text: error.message,
+            icon: "error"
+        });
+
+    } finally {
+
+        searchButton.disabled = false;
+
+    }
 
 });
