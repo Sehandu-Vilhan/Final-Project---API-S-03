@@ -1,13 +1,18 @@
 
 console.log("1111111111");
 
-// basic arrays
+// BASIC ARRAYS
 let users = [];
-const settings = ["WayGo Bus", "User", true]; // [App Name, Default Role, Notifications On]
 
+const settings = ["WayGo Bus", "User", true];
 
 // API CONNECTION
 const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
+
+
+// =========================================
+// GET BUS LOCATIONS
+// =========================================
 
 async function getBusLocations() {
 
@@ -22,6 +27,7 @@ async function getBusLocations() {
         const data = await response.json();
 
         console.log("Locations loaded:", data);
+
         createLocationDropdown(data);
 
         return data;
@@ -37,38 +43,43 @@ async function getBusLocations() {
 getBusLocations();
 
 
-// close signup popup when clicking Sign in
+// =========================================
+// SIGNUP AND LOGIN POPUP CONTROLS
+// =========================================
+
+// Close signup popup when clicking Sign in
 document.querySelector(".signup-signin a").addEventListener("click", function () {
+
     document.getElementById("signupToggle").checked = false;
+
 });
 
-// close login modal when clicking Sign up
+
+// Close login modal when clicking Sign up
 const signupLink = document.querySelector(".sign-up-link");
+
 const loginModal = document.getElementById("authModal");
 
 signupLink.addEventListener("click", function () {
+
     const modal = bootstrap.Modal.getInstance(loginModal);
+
     if (modal) {
         modal.hide();
     }
+
 });
 
 
-
-
-
-
-
-//   rrrrrrrrrrrrrrrrrrrrrrrrr rrrrrrrrrrrrrrr                           rrrrrrrrrrrrrrrrrrrr   registar     
+// =========================================
+// REGISTER USER
+// =========================================
 
 const signupForm = document.getElementById("signupForm");
 
-
-
 signupForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
-
-
 
     let firstName = document.getElementById("Fname").value;
     let lastName = document.getElementById("Lname").value;
@@ -77,23 +88,23 @@ signupForm.addEventListener("submit", async function (event) {
     let confirmPassword = document.getElementById("Cpassword").value;
 
 
-
-
-    // check if passwords match
+    // Check passwords
     if (password !== confirmPassword) {
+
         Swal.fire({
             title: "Passwords do not match!",
             icon: "error",
             draggable: true
         });
+
         return;
+
     }
 
 
-
-
-    // save user in array: [firstName, lastName, email, password, role]
+    // Create new user
     let newUser = {
+
         userId: 0,
         userName: email,
         emailId: email,
@@ -102,19 +113,24 @@ signupForm.addEventListener("submit", async function (event) {
         createdDate: new Date().toISOString(),
         password: password,
         projectName: "BusBooking"
-    };
 
+    };
 
 
     try {
 
         const response = await fetch(`${API_URL}/AddNewUser`, {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify(newUser)
+
         });
+
 
         const responseText = await response.text();
 
@@ -123,24 +139,24 @@ signupForm.addEventListener("submit", async function (event) {
         let data = {};
 
         if (responseText) {
+
             try {
                 data = JSON.parse(responseText);
             } catch {
                 data = { message: responseText };
             }
+
         }
+
 
         if (!response.ok || data.result === false) {
             throw new Error(data.message || "Registration failed");
         }
 
 
-
-        // clear the form and close popup
         signupForm.reset();
+
         document.getElementById("signupToggle").checked = false;
-
-
 
 
         Swal.fire({
@@ -149,6 +165,7 @@ signupForm.addEventListener("submit", async function (event) {
             icon: "success",
             draggable: true
         });
+
 
     } catch (error) {
 
@@ -166,40 +183,39 @@ signupForm.addEventListener("submit", async function (event) {
 });
 
 
-
-
-
-
-
-
-// sssssssssssssssssssssssssssssss          ssssssssssssssss                  ssign in       
-
-
+// =========================================
+// LOGIN USER
+// =========================================
 
 const authForm = document.getElementById("authForm");
 
 authForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
-
-
 
     let loginEmail = document.getElementById("authUser").value;
     let loginPass = document.getElementById("authPass").value;
 
 
-
     try {
 
         const response = await fetch(`${API_URL}/login`, {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
+
                 userName: loginEmail,
                 password: loginPass
+
             })
+
         });
+
 
         const responseText = await response.text();
 
@@ -208,31 +224,37 @@ authForm.addEventListener("submit", async function (event) {
         let data = {};
 
         if (responseText) {
+
             try {
                 data = JSON.parse(responseText);
             } catch {
                 data = { message: responseText };
             }
+
         }
+
 
         if (!response.ok || data.result === false) {
             throw new Error(data.message || "Wrong email or password!");
         }
 
 
-// Save user details
-let loggedUser = data.data;
+        // Save user details
+        let loggedUser = data.data;
 
-if (loggedUser) {
-    showUserProfile(loggedUser);
-}
+        if (loggedUser) {
+            showUserProfile(loggedUser);
+        }
 
-authForm.reset();
 
-const modal = bootstrap.Modal.getInstance(loginModal);
-if (modal) {
-    modal.hide();
-}
+        authForm.reset();
+
+
+        const modal = bootstrap.Modal.getInstance(loginModal);
+
+        if (modal) {
+            modal.hide();
+        }
 
 
         Swal.fire({
@@ -254,92 +276,15 @@ if (modal) {
             draggable: true
         });
 
-
     }
+
 });
- 
 
 
+// =========================================
+// SHOW USER PROFILE
+// =========================================
 
-
-
-
-
-
-
-
-
-
-
-
-
-  
-// dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd  delete all accunt   un commnet   gent with ai
-
-
-
-
-
-//  const API_URL = "https://api.freeprojectapi.com/api/BusBooking";
-
-// async function deleteTestAccounts() {
-
-//     const testUserIds = [
-//         15748,
-//         15749,
-//         15750,
-//         15751,
-//         15752,
-//         15753,
-//         15754
-//     ];
-
-//     for (let userId of testUserIds) {
-
-//         try {
-
-//             const response = await fetch(
-//                 `${API_URL}/DeleteUserByUserId?userId=${userId}`,
-//                 {
-//                     method: "DELETE"
-//                 }
-//             );
-
-//             console.log(
-//                 "User ID:",
-//                 userId,
-//                 "Status:",
-//                 response.status
-//             );
-
-//         } catch (error) {
-
-//             console.log("Delete error:", error);
-
-//         }
-//     }
-
-//     console.log("Deletion requests completed.");
-// }
-
-// // RUN DELETION
-// deleteTestAccounts();
-
-
-
-
-// aiiiiiiiiiiiiiiiiiiiii      
-
-
-
-
-
-
-
-
-
-// Show User Profile
-// Show User Profile
 function showUserProfile(user) {
 
     sessionStorage.setItem("loggedUser", JSON.stringify(user));
@@ -352,32 +297,14 @@ function showUserProfile(user) {
 
     document.querySelector(".profile-avatar").textContent =
         (user.fullName || user.userName).charAt(0).toUpperCase();
+
 }
 
 
-console.log("Login response:", responseText);
+// =========================================
+// CREATE LOCATION DROPDOWNS
+// =========================================
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Create location dropdowns
 function createLocationDropdown(locations) {
 
     function fillDropdown(containerId, radioName, placeholder) {
@@ -385,12 +312,15 @@ function createLocationDropdown(locations) {
         const container = document.getElementById(containerId);
 
         const selectedText = container.querySelector(".selected span");
+
         const options = container.querySelector(".options");
 
         selectedText.textContent = placeholder;
+
         options.innerHTML = "";
 
-        locations.forEach(function(location, index) {
+
+        locations.forEach(function (location, index) {
 
             const inputId = radioName + "-" + index;
 
@@ -409,16 +339,21 @@ function createLocationDropdown(locations) {
                 </label>
             `;
 
+
             options.appendChild(option);
 
             const radio = option.querySelector("input");
 
-            radio.addEventListener("change", function() {
+            radio.addEventListener("change", function () {
+
                 selectedText.textContent = location.locationName;
+
             });
 
         });
+
     }
+
 
     fillDropdown(
         "fromLocations",
@@ -431,49 +366,60 @@ function createLocationDropdown(locations) {
         "toLocation",
         "Select destination"
     );
+
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// =========================================
 // BOOTSTRAP DATE PICKER
+// =========================================
 
 $(document).ready(function () {
 
+    // Check whether the datepicker library loaded
+    if (typeof $.fn.datepicker !== "function") {
+
+        console.error("Bootstrap Datepicker did not load!");
+
+        return;
+
+    }
+
+
+    // Initialize calendar
     $("#travelDate").datepicker({
+
         format: "yyyy-mm-dd",
+
         autoclose: true,
+
         todayHighlight: true,
+
         startDate: new Date(),
-        orientation: "bottom"
+
+        orientation: "bottom",
+
+        container: "body"
+
     });
 
+
+    // Open calendar when clicking date button
     $("#datepicker1").on("click", function () {
+
         $("#travelDate").datepicker("show");
+
     });
 
+
+    // Display selected date
     $("#travelDate").on("changeDate", function () {
 
         const selectedDate = $(this).val();
 
         $("#datepicker1Value").text(selectedDate);
+
+        console.log("Selected travel date:", selectedDate);
 
     });
 

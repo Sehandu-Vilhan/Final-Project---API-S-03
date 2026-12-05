@@ -656,10 +656,9 @@ section {
     position: absolute;
     width: 1px;
     height: 1px;
-    padding: 0;
-    border: 0;
     opacity: 0;
-    pointer-events: none;
+    left: 50%;
+    top: 100%;
 }
 
 
@@ -807,4 +806,15 @@ section {
         min-width: 200px;
     }
 
+}
+
+
+
+
+
+
+
+
+.datepicker-dropdown {
+    z-index: 99999 !important;
 }
