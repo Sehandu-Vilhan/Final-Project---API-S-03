@@ -1,51 +1,102 @@
 console.log("1111111111");
+
+// Basic arrays using let and const
 let users = [];
+const settings = ["WayGo Bus", "User", true]; // [App Name, Default Role, Notifications On]
 
-document.querySelector(".signup-signin a").addEventListener("click", function() {
-        document.getElementById("signupToggle").checked = false;
-    });
+// Close signup popup when clicking Sign in
+document.querySelector(".signup-signin a").addEventListener("click", function () {
+    document.getElementById("signupToggle").checked = false;
+});
 
-
-
-
-
-
-
-
+// Close login modal when clicking Sign up
 const signupLink = document.querySelector(".sign-up-link");
 const loginModal = document.getElementById("authModal");
 
 signupLink.addEventListener("click", function () {
-
     const modal = bootstrap.Modal.getInstance(loginModal);
-
     if (modal) {
         modal.hide();
     }
-
 });
 
+// REGISTER FORM SUBMIT
+const signupForm = document.getElementById("signupForm");
 
+signupForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
+    let firstName = document.getElementById("Fname").value;
+    let lastName = document.getElementById("Lname").value;
+    let email = document.getElementById("Email").value;
+    let password = document.getElementById("Password").value;
+    let confirmPassword = document.getElementById("Cpassword").value;
 
+    if (password !== confirmPassword) {
+        Swal.fire({
+            title: "Passwords do not match!",
+            icon: "error",
+            draggable: true
+        });
+        return;
+    }
 
+    // Save user in array: [firstName, lastName, email, password, role]
+    let newUser = [firstName, lastName, email, password, settings[1]];
+    users.push(newUser);
 
-function registerBtn() {
-    
-   let x =  document.getElementById("Fname"); 
-    console.log("x  ");
-    
-    
-}
+    console.log("Users array:", users);
+    console.log("Settings array:", settings);
 
+    signupForm.reset();
+    document.getElementById("signupToggle").checked = false;
 
+    Swal.fire({
+        title: "Drag me!",
+        text: "You were added to " + settings[0] + "!",
+        icon: "success",
+        draggable: true
+    });
+});
 
+// SIGN IN FORM SUBMIT
+const authForm = document.getElementById("authForm");
 
+authForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
+    let loginEmail = document.getElementById("authUser").value;
+    let loginPass = document.getElementById("authPass").value;
 
+    let found = false;
+    let foundName = "";
 
+    for (let i = 0; i < users.length; i++) {
+        if (users[i][2] === loginEmail && users[i][3] === loginPass) {
+            found = true;
+            foundName = users[i][0];
+        }
+    }
 
+    if (found) {
+        authForm.reset();
 
-// sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   regiter forrrrrrrrrrm              
+        const modal = bootstrap.Modal.getInstance(loginModal);
+        if (modal) {
+            modal.hide();
+        }
 
-
+        Swal.fire({
+            title: "Drag me!",
+            text: "Welcome back, " + foundName + "!",
+            icon: "success",
+            draggable: true
+        });
+    } else {
+        Swal.fire({
+            title: "Wrong email or password!",
+            icon: "error",
+            draggable: true
+        });
+    }
+});
